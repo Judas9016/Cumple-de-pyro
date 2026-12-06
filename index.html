@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumple atrasado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, fiestero, de parche entre amigos
+   IDEA: la página es una batería en tarima: cada estrofa es un parche que se puede tocar
+   PICTURE: una batería grande que late al ritmo de la canción
+   COLOUR and TYPE: tarima negra, rojo y naranja, parches blancos; Shrikhand + Work Sans
+   LAYOUT: portada de inicio, tarima amplia con la batería, estrofas en parches redondos */
+:root{color-scheme:light dark;--bg:light-dark(#fff4ea,#120809);--ink:light-dark(#1d0f12,#fbeee6);--head:light-dark(#fffdf9,#f4ece6);--red:#c8102e;--org:#ff6a13;--blk:#140a0c;--mute:light-dark(#6b5257,#c7aab0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
 
+<style>
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#e0213f,var(--red) 55%,#7d0a1d);color:#fff;transition:opacity .6s,visibility .6s}
+.gate.off{opacity:0;visibility:hidden}
+.gate p{margin:0 0 6px;font-size:15px;opacity:.9}
+.gate h1{font-size:clamp(34px,6vw,58px);margin-bottom:28px}
+.gate{min-height:100svh}
+body.locked{overflow:hidden}
+.start{display:block;margin:0 auto;width:min(64vw,280px);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45));animation:beat 1.32s ease-in-out infinite}
+.start svg{width:100%;height:100%;display:block}
+.start #rec2{transform-origin:50% 50%;animation:spin 6s linear infinite}
+.start.go #rec2{animation-duration:.6s}
+.start.go{animation:none;scale:1.05;transition:scale .3s}
+.gate .hint{margin-top:22px;font-weight:800;font-size:17px;opacity:1}
+@keyframes beat{0%,100%{scale:1}10%{scale:1.05}22%{scale:1}50%{scale:1}60%{scale:1.03}70%{scale:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="gate" id="gate">
+  <div>
+    <p>Llegó tarde, pero llegó</p>
+    <h1>Pyro, tienes una carta</h1>
+    <button class="start" id="start" aria-label="Tocar el disco para abrir la carta con música">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><radialGradient id="g2" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3b2a2e"/><stop offset=".6" stop-color="#110708"/><stop offset="1" stop-color="#040202"/></radialGradient></defs>
+        <g id="rec2">
+          <circle cx="50" cy="50" r="49" fill="url(#g2)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".08"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="29"/><circle cx="50" cy="50" r="25"/></g>
+          <circle cx="50" cy="50" r="20" fill="#ff6a13"/>
+          <path d="M50 30a20 20 0 0 1 20 20h-20z" fill="#c8102e"/>
+          <circle cx="50" cy="50" r="2.5" fill="#110708"/>
+        </g>
+        <path d="M12 32a40 40 0 0 1 24-20" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="10" fill="#fff"/><path d="M47.2 45l7.6 5-7.6 5z" fill="#c8102e"/>
+      </svg>
+    </button>
+    <p class="hint">Toca el disco para empezar</p>
+  </div>
+</div>
+
+<style>
+.stage{background:radial-gradient(ellipse at 50% 0%,#3a1219,var(--blk) 65%);color:#fff;padding:clamp(32px,5vw,64px) max(4vw,14px) 0;text-align:center;overflow:hidden}
+.stage p{margin:0;color:#ffb98f;font-weight:600;font-size:15px}
+.stage h1{font-size:clamp(38px,7vw,80px);margin:8px 0 6px}
+.stage h1 span{color:var(--org)}
+.kit{width:min(100%,1100px);margin:10px auto 0;display:block}
+.kit .hit{cursor:pointer}
+.on-beat .kick{animation:kick .66s ease-out infinite}
+.on-beat .snare{animation:kick .66s ease-out .33s infinite}
+.on-beat .cym{animation:tilt .66s ease-out infinite}
+.on-beat .cym2{animation:tilt .66s ease-out .33s infinite}
+@keyframes kick{0%{transform:scale(1.035)}40%,100%{transform:scale(1)}}
+@keyframes tilt{0%{transform:rotate(-5deg)}50%,100%{transform:rotate(0)}}
+.kick,.snare,.cym,.cym2,.tom{transform-box:fill-box;transform-origin:center}
+.tom.pop{animation:kick .3s ease-out}
+@media(max-width:600px){.kit{width:118%;margin-left:-9%;max-width:none}.stage h1 span{display:block}}
+.floor{height:26px;background:linear-gradient(#2a1014,#140a0c);margin:0 calc(-1*max(4vw,14px))}
+</style>
+<header class="stage" id="stage">
+  <p>Edición atrasada, pero sentida</p>
+  <h1>Feliz cumple, <span id="nm">Pyro</span></h1>
+  <svg class="kit" viewBox="60 40 880 385" role="img" aria-label="Batería que se puede tocar">
+    <defs>
+      <radialGradient id="cy" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".7" stop-color="#d9a434"/><stop offset="1" stop-color="#8a6516"/></radialGradient>
+      <linearGradient id="shell" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3213f"/><stop offset="1" stop-color="#7d0a1d"/></linearGradient>
+      <radialGradient id="skin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e5dcd2"/></radialGradient>
+    </defs>
+    <g stroke="#9a8f8a" stroke-width="5" fill="none"><path d="M175 120V400M140 400h70M820 100V400M790 400h60M275 250V400M255 400h40"/></g>
+    <g class="cym hit" data-s="hat"><ellipse cx="175" cy="125" rx="95" ry="16" fill="url(#cy)"/><ellipse cx="175" cy="140" rx="95" ry="14" fill="url(#cy)" opacity=".85"/></g>
+    <g class="cym2 hit" data-s="crash"><ellipse cx="820" cy="100" rx="120" ry="20" fill="url(#cy)"/><circle cx="820" cy="96" r="7" fill="#8a6516"/></g>
+    <g class="tom hit" data-s="tom1"><rect x="340" y="120" width="130" height="80" rx="10" fill="url(#shell)"/><ellipse cx="405" cy="120" rx="65" ry="18" fill="url(#skin)" stroke="#bbb" stroke-width="3"/></g>
+    <g class="tom hit" data-s="tom2"><rect x="530" y="120" width="140" height="85" rx="10" fill="url(#shell)"/><ellipse cx="600" cy="120" rx="70" ry="19" fill="url(#skin)" stroke="#bbb" stroke-width="3"/></g>
+    <g class="tom hit" data-s="floor"><rect x="700" y="250" width="170" height="150" rx="12" fill="url(#shell)"/><ellipse cx="785" cy="250" rx="85" ry="22" fill="url(#skin)" stroke="#bbb" stroke-width="3"/><path d="M715 400v18M855 400v18" stroke="#9a8f8a" stroke-width="5"/></g>
+    <g class="snare hit" data-s="snare"><rect x="200" y="240" width="150" height="62" rx="10" fill="#d8d2cc"/><path d="M215 240v62M245 240v62M275 240v62M305 240v62M335 240v62" stroke="#a49c96" stroke-width="3"/><ellipse cx="275" cy="240" rx="75" ry="19" fill="url(#skin)" stroke="#bbb" stroke-width="3"/></g>
+    <g class="kick hit" data-s="kick">
+      <circle cx="500" cy="290" r="128" fill="url(#shell)"/>
+      <circle cx="500" cy="290" r="112" fill="url(#skin)"/>
+      <circle cx="500" cy="290" r="112" fill="none" stroke="#c8102e" stroke-width="8"/>
+      <text x="500" y="282" text-anchor="middle" font-family="Shrikhand,serif" font-size="34" fill="#c8102e">Feliz</text>
+      <text x="500" y="320" text-anchor="middle" font-family="Shrikhand,serif" font-size="34" fill="#ff6a13">cumple</text>
+    </g>
+    <g stroke="#e8c9a0" stroke-width="7" stroke-linecap="round"><path d="M300 60l90 70"/><path d="M700 60l-90 70"/></g>
+  </svg>
+  <div class="floor"></div>
+</header>
+
+<style>
+.poem{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,72px) max(4vw,14px) 150px;text-align:center}
+.poem h2{font-size:clamp(30px,4.5vw,46px);color:var(--red);margin-bottom:6px}
+.poem > p{margin:0 0 34px;color:var(--mute)}
+.pads{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,36px)}
+.pad{width:min(310px,88vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:42px;background:radial-gradient(circle at 45% 40%,#fffdf8,#e9e0d6);color:#1d0f12;border:12px solid var(--red);box-shadow:0 0 0 4px #9a8f8a,0 18px 34px -14px rgba(0,0,0,.45);cursor:pointer;transition:transform .12s}
+.pad:nth-child(even){border-color:var(--org)}
+.pad:active,.pad.pop{transform:scale(.96)}
+.pad b{display:block;font-family:Shrikhand,serif;font-weight:400;color:var(--red);font-size:18px;margin-bottom:6px}
+.pad span{display:block;font-size:16px;line-height:1.5;font-style:italic}
+.pad.big{width:min(380px,92vw);border-width:16px;border-color:var(--blk)}
+.pad.big span{font-size:17px}
+.sign{font-family:Shrikhand,serif;font-style:normal!important;color:var(--org);font-size:20px!important;margin-top:10px}
+@media(max-width:600px){.pad{width:min(320px,90vw);padding:24px;border-width:10px}.pad span{font-size:15px;line-height:1.45}.pad b{font-size:16px;margin-bottom:2px}.pad.big{width:min(340px,92vw);border-width:12px}.pad.big span{font-size:15.5px}.sign{font-size:18px!important}.poem{padding-bottom:120px}}
+</style>
+<main class="poem">
+  <h2>Un poema a contratiempo</h2>
+  <p>Toca cada parche, también suenan</p>
+  <div class="pads" id="pads"></div>
+</main>
+
+<style>
+.vinyl{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:10;width:88px;height:88px;border:0;padding:0;border-radius:50%;background:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));opacity:0;transform:translateY(20px);transition:opacity .5s .3s,transform .5s .3s}
+.vinyl.show{opacity:1;transform:none}
+.vinyl svg{width:100%;height:100%;display:block}
+.vinyl #rec{transform-origin:50% 50%;animation:spin 2.4s linear infinite;animation-play-state:paused}
+.vinyl.on #rec{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl .ico{transition:opacity .2s}
+.vinyl.on .play,.vinyl:not(.on) .pause{opacity:0}
+@media(max-width:600px){.vinyl{width:72px;height:72px}}
+</style>
+<button class="vinyl" id="vinyl" aria-label="Pausar o reproducir la canción" aria-pressed="false">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3b2a2e"/><stop offset=".6" stop-color="#110708"/><stop offset="1" stop-color="#040202"/></radialGradient></defs>
+    <g id="rec">
+      <circle cx="50" cy="50" r="49" fill="url(#g)"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".08"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="29"/></g>
+      <circle cx="50" cy="50" r="20" fill="#ff6a13"/>
+      <path d="M50 30a20 20 0 0 1 20 20h-20z" fill="#c8102e"/>
+      <circle cx="50" cy="50" r="3" fill="#110708"/>
+    </g>
+    <path d="M14 30a40 40 0 0 1 22-18" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="ico play"><circle cx="50" cy="50" r="11" fill="#fff"/><path d="M47 44.5l8 5.5-8 5.5z" fill="#c8102e"/></g>
+    <g class="ico pause"><circle cx="50" cy="50" r="11" fill="#fff" fill-opacity=".9"/><rect x="45.5" y="45" width="3" height="10" rx="1" fill="#c8102e"/><rect x="51.5" y="45" width="3" height="10" rx="1" fill="#c8102e"/></g>
+  </svg>
+</button>
+<audio id="song" src="cancion.mp3" preload="auto" loop></audio>
+
+<script>
+{
+  // Nombre: cámbialo aquí, o agrega #Nombre al final del link
+  const NOMBRE = "Pyro";
+  const fromHash = decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g, " ").trim();
+  document.getElementById("nm").textContent = fromHash || NOMBRE;
+
+  const verses = [
+    ["I", "Llegó tarde este saludo,<br>como golpe en contratiempo,<br>pero lo que va con ganas<br>no se mide por el tiempo.", "kick"],
+    ["II", "Hay gente que suma al grupo<br>como el bombo en la canción:<br>no siempre va adelante,<br>pero sostiene todo el son.", "snare"],
+    ["III", "Que te sobre siempre salsa,<br>que la clave no se apague,<br>y en cada noche de baile<br>una muchacha te alcance.", "tom1"],
+    ["IV", "Que en la partida del año<br>te toque la jugada final,<br>y que todo el equipo grite<br>que fuiste lo principal.", "tom2"],
+    ["V", "Por los parches y las risas,<br>por ser buen amigo y real,<br>feliz cumple, Pyro:<br>que este año suene genial.<span class=\"sign\">¡Que lo disfrutes!</span>", "crash"]
+  ];
+  const pads = document.getElementById("pads");
+  pads.innerHTML = verses.map((v, i) =>
+    `<button class="pad${i === 4 ? " big" : ""}" data-s="${v[2]}"><div><b>${v[0]}</b><span>${v[1]}</span></div></button>`).join("");
+
+  // sonidos de batería con Web Audio
+  let ctx = null;
+  function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+  function noise(t, d, vol, hp) {
+    const c = ac(), b = c.createBuffer(1, c.sampleRate * d, c.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = b; f.type = "highpass"; f.frequency.value = hp;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    s.connect(f).connect(g).connect(c.destination); s.start(t);
+  }
+  function drum(f0, f1, t, d, vol) {
+    const c = ac(), o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .02);
+  }
+  const sounds = {
+    kick: t => drum(150, 45, t, .4, .9),
+    snare: t => { drum(220, 160, t, .12, .4); noise(t, .2, .5, 1500); },
+    tom1: t => drum(260, 160, t, .3, .6),
+    tom2: t => drum(200, 120, t, .35, .6),
+    floor: t => drum(130, 80, t, .45, .7),
+    hat: t => noise(t, .06, .35, 7000),
+    crash: t => noise(t, 1.2, .35, 4000)
+  };
+  function hit(s, el) {
+    try { const c = ac(); c.resume(); sounds[s] && sounds[s](c.currentTime); } catch (e) {}
+    if (el) { el.classList.remove("pop"); void el.getBBox?.(); el.offsetWidth; el.classList.add("pop"); setTimeout(() => el.classList.remove("pop"), 300); }
+  }
+  document.querySelectorAll(".kit .hit").forEach(g => g.addEventListener("click", () => hit(g.dataset.s, g)));
+  pads.querySelectorAll(".pad").forEach(p => p.addEventListener("click", () => hit(p.dataset.s, p)));
+
+  const gate = document.getElementById("gate"), start = document.getElementById("start");
+  const vinyl = document.getElementById("vinyl"), song = document.getElementById("song"), stage = document.getElementById("stage");
+  function setState(on) {
+    vinyl.classList.toggle("on", on);
+    vinyl.setAttribute("aria-pressed", on);
+    stage.classList.toggle("on-beat", on);
+  }
+  song.addEventListener("play", () => setState(true));
+  song.addEventListener("pause", () => setState(false));
+  start.addEventListener("click", () => {
+    if (start.classList.contains("go")) return;
+    start.classList.add("go");
+    song.volume = .85;
+    song.play().catch(() => setState(false));
+    hit("crash");
+    setTimeout(() => { gate.classList.add("off"); document.body.classList.remove("locked"); vinyl.classList.add("show"); window.scrollTo(0, 0); }, 700);
+  });
+  vinyl.addEventListener("click", () => { if (song.paused) song.play().catch(() => {}); else song.pause(); });
+}
+</script>
+</body>
+</html>
